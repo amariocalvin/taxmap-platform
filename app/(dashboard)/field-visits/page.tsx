@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/layout/page-header";
-import { KpiCard } from "@/components/dashboard/kpi-card";
+import { KPICard } from "@/components/dashboard/kpi-card";
 import { MapContainer } from "@/components/maps/map-container";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalFooter } from "@/components/ui/modal";
 import { Label } from "@/components/ui/label";
