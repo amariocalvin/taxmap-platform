@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuthStore, DEMO_USERS } from '@/store/auth-store';
+import { useAuthStore } from '@/store/auth-store';
 import { useUIStore } from '@/store/ui-store';
 import { cn } from '@/lib/utils';
 import { Sidebar } from './sidebar';
@@ -14,24 +14,40 @@ interface DashboardLayoutProps {
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   const router = useRouter();
-  const { isAuthenticated, isLoading, setLoading, login } = useAuthStore();
+  const { isAuthenticated, isLoading, initializeAuth } = useAuthStore();
   const { sidebarCollapsed } = useUIStore();
 
   useEffect(() => {
-    // Auto-login with demo admin user for UI testing
-    if (!isAuthenticated && !isLoading) {
-      const demoAdmin = DEMO_USERS[0];
-      login(demoAdmin, 'demo-token-12345');
-    }
-    setLoading(false);
-  }, [isAuthenticated, isLoading, login, setLoading]);
+    // Initialize auth state from cookies/localStorage
+    initializeAuth();
+  }, [initializeAuth]);
 
+  useEffect(() => {
+    // Only redirect if we've finished loading and user is not authenticated
+    if (!isLoading && !isAuthenticated) {
+      router.replace('/login');
+    }
+  }, [isAuthenticated, isLoading, router]);
+
+  // Show loading state while checking auth
   if (isLoading) {
     return (
       <div className="flex h-screen items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <div className="h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent" />
           <p className="text-sm text-muted-foreground">Chargement...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Don't render dashboard if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+          <p className="text-sm text-muted-foreground">Redirection...</p>
         </div>
       </div>
     );

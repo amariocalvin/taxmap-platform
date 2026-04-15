@@ -4,38 +4,79 @@ import type { NextRequest } from 'next/server';
 // Routes that don't require authentication
 const publicRoutes = ['/login', '/forgot-password', '/reset-password'];
 
-// Role-based route access
-const roleRoutes: Record<string, string[]> = {
-  '/users': ['ADMIN'],
-  '/audit': ['ADMIN'],
-  '/fiscal-years': ['ADMIN'],
-  '/centers/create': ['ADMIN'],
-  '/centers/edit': ['ADMIN'],
-  '/zones/create': ['ADMIN'],
-  '/zones/edit': ['ADMIN'],
-};
+// Static assets and files to ignore
+const ignorePaths = [
+  '/_next',
+  '/api',
+  '/favicon.ico',
+  '/icon',
+  '/images',
+  '/assets',
+  '/public',
+];
+
+// File extensions to ignore
+const ignoreExtensions = [
+  '.svg',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.gif',
+  '.webp',
+  '.ico',
+  '.css',
+  '.js',
+  '.map',
+  '.woff',
+  '.woff2',
+  '.ttf',
+  '.eot',
+];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Allow public routes
-  if (publicRoutes.some((route) => pathname.startsWith(route))) {
+  // Skip static assets and ignored paths
+  if (ignorePaths.some((path) => pathname.startsWith(path))) {
     return NextResponse.next();
   }
 
-  // Check for auth token in cookies
-  const token = request.cookies.get('taxmap-auth')?.value;
+  // Skip files with ignored extensions
+  if (ignoreExtensions.some((ext) => pathname.endsWith(ext))) {
+    return NextResponse.next();
+  }
 
-  // If no token and accessing protected route, redirect to login
-  if (!token && !publicRoutes.some((route) => pathname.startsWith(route))) {
+  // Check if this is a public route
+  const isPublicRoute = publicRoutes.some((route) => pathname === route || pathname.startsWith(route + '/'));
+
+  // Check for auth token in cookies
+  const token = request.cookies.get('access_token')?.value;
+  const isAuthenticated = !!token;
+
+  // Case 1: Authenticated user trying to access login page -> redirect to dashboard
+  if (isAuthenticated && pathname === '/login') {
+    const redirectUrl = new URL('/dashboard', request.url);
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  // Case 2: Unauthenticated user trying to access protected route -> redirect to login
+  if (!isAuthenticated && !isPublicRoute) {
     const loginUrl = new URL('/login', request.url);
-    loginUrl.searchParams.set('redirect', pathname);
+    // Only add redirect param if not already going to dashboard
+    if (pathname !== '/dashboard' && pathname !== '/') {
+      loginUrl.searchParams.set('redirect', pathname);
+    }
     return NextResponse.redirect(loginUrl);
   }
 
-  // Note: Full RBAC validation should be done on the client side
-  // since we can't decode the JWT in edge middleware without a library
-  // The client-side auth store handles role-based access control
+  // Case 3: Root path redirect
+  if (pathname === '/') {
+    if (isAuthenticated) {
+      return NextResponse.redirect(new URL('/dashboard', request.url));
+    } else {
+      return NextResponse.redirect(new URL('/login', request.url));
+    }
+  }
 
   return NextResponse.next();
 }
@@ -43,15 +84,13 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
+     * Match all request paths except:
      * - _next/static (static files)
      * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - public folder
+     * - favicon.ico, icon.svg (favicon files)
+     * - public folder assets
+     * - API routes
      */
-    '/((?!api|_next/static|_next/image|favicon.ico|public).*)',
-    // '/((?!api|_next/static|_next/image|favicon.ico|icon.svg|images|assets).*)',
-    // '/((?!api|_next|.*\\..*).*)',
+    '/((?!_next/static|_next/image|favicon\\.ico|icon\\.svg|images|assets|api).*)',
   ],
 };
