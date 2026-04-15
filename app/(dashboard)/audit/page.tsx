@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/layout/page-header";
-import { KpiCard } from "@/components/dashboard/kpi-card";
+import { KPICard } from "@/components/dashboard/kpi-card";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalFooter } from "@/components/ui/modal";
 import { Label } from "@/components/ui/label";
 import { mockAuditLogs, mockUsers, type ExtendedAuditLog } from "@/lib/mock-data";
@@ -135,28 +135,28 @@ export default function AuditPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <KpiCard
+        <KPICard
           title="Total Events"
           value={totalLogs.toString()}
           change={8.5}
           icon={Activity}
           trend="up"
         />
-        <KpiCard
+        <KPICard
           title="Today&apos;s Events"
           value={todayLogs.toString()}
           change={12.3}
           icon={Calendar}
           trend="up"
         />
-        <KpiCard
+        <KPICard
           title="Critical Actions"
           value={criticalActions.toString()}
           change={-5.2}
           icon={AlertTriangle}
           trend="down"
         />
-        <KpiCard
+        <KPICard
           title="Active Users"
           value={uniqueUsers.toString()}
           change={3.1}

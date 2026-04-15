@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/layout/page-header";
-import { KpiCard } from "@/components/dashboard/kpi-card";
+import { KPICard } from "@/components/dashboard/kpi-card";
 import { RevenueChart } from "@/components/dashboard/revenue-chart";
 import { MapContainer } from "@/components/maps/map-container";
 import { Progress } from "@/components/ui/progress";
@@ -222,9 +222,8 @@ export default function AnalyticsPage() {
                         {formatCurrency(collector.amount)}
                       </span>
                       <div
-                        className={`flex items-center gap-1 text-xs ${
-                          collector.trend >= 0 ? "text-green-600" : "text-red-600"
-                        }`}
+                        className={`flex items-center gap-1 text-xs ${collector.trend >= 0 ? "text-green-600" : "text-red-600"
+                          }`}
                       >
                         {collector.trend >= 0 ? (
                           <ArrowUpRight className="h-3 w-3" />

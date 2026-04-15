@@ -111,28 +111,28 @@ export default function FieldVisitsPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <KpiCard
+        <KPICard
           title="Completed Visits"
           value={completedVisits.toString()}
           change={15.2}
           icon={CheckCircle2}
           trend="up"
         />
-        <KpiCard
+        <KPICard
           title="Scheduled"
           value={scheduledVisits.toString()}
           change={8.3}
-          icon={Calendar}
+          icon={<Calendar />}
           trend="up"
         />
-        <KpiCard
+        <KPICard
           title="In Progress"
           value={inProgressVisits.toString()}
           change={-2.1}
-          icon={Navigation}
+          icon={<Navigation />}
           trend="down"
         />
-        <KpiCard
+        <KPICard
           title="Avg. Duration"
           value={`${Math.round(avgDuration)} min`}
           change={-5.4}
