@@ -15,7 +15,7 @@ const roleRoutes: Record<string, string[]> = {
   '/zones/edit': ['ADMIN'],
 };
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Allow public routes
@@ -51,5 +51,7 @@ export const config = {
      * - public folder
      */
     '/((?!api|_next/static|_next/image|favicon.ico|public).*)',
+    // '/((?!api|_next/static|_next/image|favicon.ico|icon.svg|images|assets).*)',
+    // '/((?!api|_next|.*\\..*).*)',
   ],
 };
