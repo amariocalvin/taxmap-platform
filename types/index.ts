@@ -152,7 +152,10 @@ export interface FiscalYear {
 }
 
 // Audit Log Types
-export type AuditAction = 'CREATE' | 'UPDATE' | 'DELETE' | 'LOGIN' | 'LOGOUT' | 'EXPORT' | 'APPROVE' | 'REJECT';
+export type AuditAction = 'CREATE' | 'UPDATE' | 'DELETE' | 'LOGIN' | 'LOGOUT' | 'EXPORT' | 'APPROVE' | 'REJECT' | 'READ' | 'IMPORT';
+
+// Field Visit Status (alias for compatibility)
+export type VisitStatus = FieldVisitStatus;
 
 export interface AuditLog {
   id: string;

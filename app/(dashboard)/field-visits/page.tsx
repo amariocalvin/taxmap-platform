@@ -35,9 +35,9 @@ import { MapContainer } from "@/components/maps/map-container";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalFooter } from "@/components/ui/modal";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { mockFieldVisits, mockTaxpayers, mockUsers } from "@/lib/mock-data";
+import { mockFieldVisits, mockTaxpayers, mockUsers, type ExtendedFieldVisit } from "@/lib/mock-data";
 import { formatDate } from "@/lib/format";
-import type { FieldVisit, VisitStatus } from "@/types";
+import type { VisitStatus } from "@/types";
 
 const statusConfig: Record<VisitStatus, { label: string; variant: "default" | "secondary" | "destructive" | "outline"; icon: typeof CheckCircle2 }> = {
   COMPLETED: { label: "Completed", variant: "default", icon: CheckCircle2 },
@@ -55,12 +55,12 @@ const purposeLabels: Record<string, string> = {
 };
 
 export default function FieldVisitsPage() {
-  const [visits] = useState<FieldVisit[]>(mockFieldVisits);
+  const [visits] = useState<ExtendedFieldVisit[]>(mockFieldVisits);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [purposeFilter, setPurposeFilter] = useState<string>("all");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [selectedVisit, setSelectedVisit] = useState<FieldVisit | null>(null);
+  const [selectedVisit, setSelectedVisit] = useState<ExtendedFieldVisit | null>(null);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
 
   const filteredVisits = visits.filter((visit) => {
@@ -85,9 +85,10 @@ export default function FieldVisitsPage() {
     .filter((v) => v.gpsCoordinates)
     .map((v) => ({
       id: v.id,
-      position: [v.gpsCoordinates!.latitude, v.gpsCoordinates!.longitude] as [number, number],
+      lat: v.gpsCoordinates!.latitude,
+      lng: v.gpsCoordinates!.longitude,
       title: mockTaxpayers.find((t) => t.id === v.taxpayerId)?.fullName || "Unknown",
-      status: v.status,
+      type: "visit" as const,
     }));
 
   return (

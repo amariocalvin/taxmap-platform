@@ -6,27 +6,31 @@ import { Map, Layers, ZoomIn, ZoomOut, Locate, Maximize2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 
-interface MapMarker {
+export interface MapMarker {
   id: string;
-  lat: number;
-  lng: number;
-  type: 'taxpayer' | 'center' | 'visit';
+  lat?: number;
+  lng?: number;
+  position?: [number, number];
+  type?: 'taxpayer' | 'center' | 'visit' | 'active';
   title: string;
   subtitle?: string;
+  status?: string;
 }
 
 interface MapContainerProps {
   className?: string;
+  height?: string;
   markers?: MapMarker[];
   showControls?: boolean;
   showLayers?: boolean;
-  onMarkerClick?: (marker: MapMarker) => void;
+  onMarkerClick?: (marker: MapMarker | string) => void;
   selectionMode?: boolean;
   onLocationSelect?: (lat: number, lng: number) => void;
 }
 
 export function MapContainer({
   className,
+  height,
   markers = [],
   showControls = true,
   showLayers = true,
@@ -57,7 +61,7 @@ export function MapContainer({
     }
   };
 
-  const getMarkerColor = (type: MapMarker['type']) => {
+  const getMarkerColor = (type?: MapMarker['type']) => {
     switch (type) {
       case 'taxpayer':
         return 'bg-primary';
@@ -65,8 +69,10 @@ export function MapContainer({
         return 'bg-accent';
       case 'visit':
         return 'bg-warning';
+      case 'active':
+        return 'bg-success';
       default:
-        return 'bg-muted';
+        return 'bg-primary';
     }
   };
 
@@ -77,6 +83,7 @@ export function MapContainer({
         isFullscreen && 'fixed inset-0 z-50 rounded-none',
         className
       )}
+      style={height ? { height } : undefined}
     >
       {/* Map placeholder with gradient */}
       <div
@@ -123,7 +130,7 @@ export function MapContainer({
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedMarker(marker.id);
-                    onMarkerClick?.(marker);
+                    onMarkerClick?.(marker.id);
                   }}
                 >
                   <span className="text-xs font-bold text-primary-foreground">
@@ -155,7 +162,7 @@ export function MapContainer({
                     <p className="text-xs text-muted-foreground">{marker.subtitle}</p>
                   )}
                   <p className="text-xs text-muted-foreground">
-                    {marker.lat.toFixed(4)}, {marker.lng.toFixed(4)}
+                    {marker.lat?.toFixed(4) || marker.position?.[0].toFixed(4)}, {marker.lng?.toFixed(4) || marker.position?.[1].toFixed(4)}
                   </p>
                 </div>
               );

@@ -12,6 +12,7 @@ interface AuthState {
   setLoading: (loading: boolean) => void;
   updateUser: (user: Partial<User>) => void;
   hasRole: (roles: UserRole[]) => boolean;
+  hasAnyRole: (roles: UserRole[]) => boolean;
   hasPermission: (permission: string) => boolean;
 }
 
@@ -85,6 +86,12 @@ export const useAuthStore = create<AuthState>()(
         const user = get().user;
         if (!user) return false;
         return roles.includes(user.role);
+      },
+
+      hasAnyRole: (roles: UserRole[]) => {
+        const user = get().user;
+        if (!user) return false;
+        return roles.some((role) => user.role === role);
       },
 
       hasPermission: (permission: string) => {

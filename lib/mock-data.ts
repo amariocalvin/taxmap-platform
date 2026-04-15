@@ -13,12 +13,34 @@ import type {
   CenterPerformance,
 } from '@/types';
 
+// Extended types for UI with additional mock fields
+export interface ExtendedTaxpayer extends Taxpayer {
+  fullName: string;
+  taxIdentificationNumber: string;
+}
+
+export interface ExtendedPayment extends Payment {
+  referenceNumber: string;
+  paymentMethod: string;
+  paymentDate: string;
+  processedBy?: string;
+  notes?: string;
+}
+
+export interface ExtendedFieldVisit extends FieldVisit {
+  purpose: string;
+  gpsCoordinates?: { latitude: number; longitude: number };
+  duration?: number;
+}
+
 // Mock Taxpayers
-export const mockTaxpayers: Taxpayer[] = [
+export const mockTaxpayers: ExtendedTaxpayer[] = [
   {
     id: '1',
     nif: 'NIF-2024-001234',
     name: 'Ravalomanana Enterprises SARL',
+    fullName: 'Ravalomanana Enterprises SARL',
+    taxIdentificationNumber: 'NIF-2024-001234',
     type: 'BUSINESS',
     status: 'ACTIVE',
     email: 'contact@ravalomanana.mg',
@@ -39,6 +61,8 @@ export const mockTaxpayers: Taxpayer[] = [
     id: '2',
     nif: 'NIF-2024-002345',
     name: 'Andrianjafy Jean-Baptiste',
+    fullName: 'Andrianjafy Jean-Baptiste',
+    taxIdentificationNumber: 'NIF-2024-002345',
     type: 'INDIVIDUAL',
     status: 'ACTIVE',
     email: 'jb.andrianjafy@gmail.com',
@@ -59,6 +83,8 @@ export const mockTaxpayers: Taxpayer[] = [
     id: '3',
     nif: 'NIF-2024-003456',
     name: 'Madagascar Mining Corp',
+    fullName: 'Madagascar Mining Corp',
+    taxIdentificationNumber: 'NIF-2024-003456',
     type: 'CORPORATION',
     status: 'ACTIVE',
     email: 'fiscal@mmc.mg',
@@ -79,6 +105,8 @@ export const mockTaxpayers: Taxpayer[] = [
     id: '4',
     nif: 'NIF-2024-004567',
     name: 'Rabe Marie-Louise',
+    fullName: 'Rabe Marie-Louise',
+    taxIdentificationNumber: 'NIF-2024-004567',
     type: 'INDIVIDUAL',
     status: 'INACTIVE',
     email: 'ml.rabe@yahoo.fr',
@@ -98,6 +126,8 @@ export const mockTaxpayers: Taxpayer[] = [
     id: '5',
     nif: 'NIF-2024-005678',
     name: 'Vanilla Export Madagascar',
+    fullName: 'Vanilla Export Madagascar',
+    taxIdentificationNumber: 'NIF-2024-005678',
     type: 'BUSINESS',
     status: 'ACTIVE',
     email: 'info@vanillaexport.mg',
@@ -116,8 +146,13 @@ export const mockTaxpayers: Taxpayer[] = [
   },
 ];
 
+// Extended Zone type with center
+export interface ExtendedZone extends Zone {
+  center: { latitude: number; longitude: number };
+}
+
 // Mock Zones
-export const mockZones: Zone[] = [
+export const mockZones: ExtendedZone[] = [
   {
     id: 'zone-1',
     name: 'Analamanga',
@@ -126,6 +161,7 @@ export const mockZones: Zone[] = [
     taxpayerCount: 45230,
     totalRevenue: 125000000000,
     coverage: 92,
+    center: { latitude: -18.9137, longitude: 47.5226 },
     createdAt: '2020-01-01T00:00:00Z',
     updatedAt: '2024-03-01T00:00:00Z',
     children: [
@@ -152,6 +188,7 @@ export const mockZones: Zone[] = [
     taxpayerCount: 18750,
     totalRevenue: 45000000000,
     coverage: 78,
+    center: { latitude: -19.8659, longitude: 47.0333 },
     createdAt: '2020-01-01T00:00:00Z',
     updatedAt: '2024-03-01T00:00:00Z',
   },
@@ -163,6 +200,7 @@ export const mockZones: Zone[] = [
     taxpayerCount: 12400,
     totalRevenue: 38000000000,
     coverage: 65,
+    center: { latitude: -18.1492, longitude: 49.4022 },
     createdAt: '2020-01-01T00:00:00Z',
     updatedAt: '2024-03-01T00:00:00Z',
   },
@@ -174,6 +212,7 @@ export const mockZones: Zone[] = [
     taxpayerCount: 9800,
     totalRevenue: 22000000000,
     coverage: 58,
+    center: { latitude: -21.4526, longitude: 47.0857 },
     createdAt: '2020-01-01T00:00:00Z',
     updatedAt: '2024-03-01T00:00:00Z',
   },
@@ -185,6 +224,7 @@ export const mockZones: Zone[] = [
     taxpayerCount: 7600,
     totalRevenue: 56000000000,
     coverage: 45,
+    center: { latitude: -14.8994, longitude: 50.2832 },
     createdAt: '2020-01-01T00:00:00Z',
     updatedAt: '2024-03-01T00:00:00Z',
   },
@@ -277,15 +317,17 @@ export const mockCenters: FiscalCenter[] = [
 ];
 
 // Mock Payments
-export const mockPayments: Payment[] = [
+export const mockPayments: ExtendedPayment[] = [
   {
     id: 'pay-1',
     reference: 'PAY-2024-001234',
+    referenceNumber: 'PAY-2024-001234',
     taxpayerId: '1',
     taxpayerName: 'Ravalomanana Enterprises SARL',
     taxpayerNif: 'NIF-2024-001234',
     amount: 15000000,
     method: 'BANK_TRANSFER',
+    paymentMethod: 'BANK_TRANSFER',
     status: 'COMPLETED',
     fiscalYear: '2024',
     centerId: 'center-1',
@@ -294,63 +336,75 @@ export const mockPayments: Payment[] = [
     collectorName: 'Marie Rabe',
     receiptNumber: 'REC-2024-001234',
     paidAt: '2024-03-15T10:30:00Z',
+    paymentDate: '2024-03-15T10:30:00Z',
+    processedBy: 'Marie Rabe',
     createdAt: '2024-03-15T10:30:00Z',
     updatedAt: '2024-03-15T10:30:00Z',
   },
   {
     id: 'pay-2',
     reference: 'PAY-2024-002345',
+    referenceNumber: 'PAY-2024-002345',
     taxpayerId: '2',
     taxpayerName: 'Andrianjafy Jean-Baptiste',
     taxpayerNif: 'NIF-2024-002345',
     amount: 850000,
     method: 'MOBILE_MONEY',
+    paymentMethod: 'MOBILE_MONEY',
     status: 'COMPLETED',
     fiscalYear: '2024',
     centerId: 'center-2',
     centerName: 'Centre Fiscal Antsirabe',
     receiptNumber: 'REC-2024-002345',
     paidAt: '2024-02-28T14:15:00Z',
+    paymentDate: '2024-02-28T14:15:00Z',
     createdAt: '2024-02-28T14:15:00Z',
     updatedAt: '2024-02-28T14:15:00Z',
   },
   {
     id: 'pay-3',
     reference: 'PAY-2024-003456',
+    referenceNumber: 'PAY-2024-003456',
     taxpayerId: '3',
     taxpayerName: 'Madagascar Mining Corp',
     taxpayerNif: 'NIF-2024-003456',
     amount: 89000000,
     method: 'BANK_TRANSFER',
+    paymentMethod: 'BANK_TRANSFER',
     status: 'PENDING',
     fiscalYear: '2024',
     centerId: 'center-3',
     centerName: 'Centre Fiscal Toamasina',
     paidAt: '2024-03-20T09:00:00Z',
+    paymentDate: '2024-03-20T09:00:00Z',
     createdAt: '2024-03-20T09:00:00Z',
     updatedAt: '2024-03-20T09:00:00Z',
   },
   {
     id: 'pay-4',
     reference: 'PAY-2024-004567',
+    referenceNumber: 'PAY-2024-004567',
     taxpayerId: '5',
     taxpayerName: 'Vanilla Export Madagascar',
     taxpayerNif: 'NIF-2024-005678',
     amount: 45600000,
     method: 'CHECK',
+    paymentMethod: 'CHECK',
     status: 'COMPLETED',
     fiscalYear: '2024',
     centerId: 'center-5',
     centerName: 'Centre Fiscal Antalaha',
     receiptNumber: 'REC-2024-004567',
     paidAt: '2024-03-10T11:45:00Z',
+    paymentDate: '2024-03-10T11:45:00Z',
+    processedBy: 'System',
     createdAt: '2024-03-10T11:45:00Z',
     updatedAt: '2024-03-10T11:45:00Z',
   },
 ];
 
 // Mock Field Visits
-export const mockFieldVisits: FieldVisit[] = [
+export const mockFieldVisits: ExtendedFieldVisit[] = [
   {
     id: 'visit-1',
     agentId: '3',
@@ -359,11 +413,14 @@ export const mockFieldVisits: FieldVisit[] = [
     taxpayerName: 'Ravalomanana Enterprises SARL',
     taxpayerNif: 'NIF-2024-001234',
     status: 'APPROVED',
+    purpose: 'ASSESSMENT',
     scheduledDate: '2024-03-14',
     visitedAt: '2024-03-14T10:30:00Z',
     latitude: -18.8792,
     longitude: 47.5079,
+    gpsCoordinates: { latitude: -18.8792, longitude: 47.5079 },
     gpsAccuracy: 5,
+    duration: 45,
     photos: ['/uploads/visit-1-photo-1.jpg', '/uploads/visit-1-photo-2.jpg'],
     notes: 'Entreprise bien localisee. Activite commerciale confirmee.',
     findings: 'Conformite fiscale verifiee. Aucune anomalie detectee.',
@@ -382,11 +439,14 @@ export const mockFieldVisits: FieldVisit[] = [
     taxpayerName: 'Andrianjafy Jean-Baptiste',
     taxpayerNif: 'NIF-2024-002345',
     status: 'PENDING_REVIEW',
+    purpose: 'VERIFICATION',
     scheduledDate: '2024-03-18',
     visitedAt: '2024-03-18T14:00:00Z',
     latitude: -19.8659,
     longitude: 47.0333,
+    gpsCoordinates: { latitude: -19.8659, longitude: 47.0333 },
     gpsAccuracy: 8,
+    duration: 30,
     photos: ['/uploads/visit-2-photo-1.jpg'],
     notes: 'Contribuable present. Documents fournis.',
     findings: 'Revenus declares conformes aux estimations.',
@@ -401,6 +461,7 @@ export const mockFieldVisits: FieldVisit[] = [
     taxpayerName: 'Rabe Marie-Louise',
     taxpayerNif: 'NIF-2024-004567',
     status: 'SCHEDULED',
+    purpose: 'FOLLOW_UP',
     scheduledDate: '2024-03-25',
     createdAt: '2024-03-20T11:00:00Z',
     updatedAt: '2024-03-20T11:00:00Z',
@@ -413,21 +474,32 @@ export const mockFieldVisits: FieldVisit[] = [
     taxpayerName: 'Vanilla Export Madagascar',
     taxpayerNif: 'NIF-2024-005678',
     status: 'IN_PROGRESS',
+    purpose: 'COLLECTION',
     scheduledDate: '2024-03-22',
+    gpsCoordinates: { latitude: -14.8994, longitude: 50.2832 },
     createdAt: '2024-03-19T10:00:00Z',
     updatedAt: '2024-03-22T08:30:00Z',
   },
 ];
 
-// Mock Users
-export const mockUsers: User[] = [
+// Mock Users - Extended with additional fields
+export interface ExtendedUser extends User {
+  fullName: string;
+  phone?: string;
+  lastLogin?: string;
+}
+
+export const mockUsers: ExtendedUser[] = [
   {
     id: '1',
     email: 'admin@taxmap.gov',
     name: 'Jean Rakoto',
+    fullName: 'Jean Rakoto',
     role: 'ADMIN',
     isActive: true,
     avatar: '/avatars/admin.jpg',
+    phone: '+261 34 000 0001',
+    lastLogin: '2024-03-20T08:30:00Z',
     createdAt: '2023-01-01T00:00:00Z',
     updatedAt: '2024-03-01T00:00:00Z',
   },
@@ -435,9 +507,12 @@ export const mockUsers: User[] = [
     id: '2',
     email: 'manager@taxmap.gov',
     name: 'Marie Rabe',
+    fullName: 'Marie Rabe',
     role: 'CENTER_MANAGER',
     centerId: 'center-1',
     isActive: true,
+    phone: '+261 34 000 0002',
+    lastLogin: '2024-03-19T14:20:00Z',
     createdAt: '2023-02-15T00:00:00Z',
     updatedAt: '2024-03-01T00:00:00Z',
   },
@@ -445,9 +520,12 @@ export const mockUsers: User[] = [
     id: '3',
     email: 'agent@taxmap.gov',
     name: 'Paul Andria',
+    fullName: 'Paul Andria',
     role: 'FIELD_AGENT',
     centerId: 'center-1',
     isActive: true,
+    phone: '+261 33 000 0003',
+    lastLogin: '2024-03-20T07:00:00Z',
     createdAt: '2023-06-01T00:00:00Z',
     updatedAt: '2024-03-01T00:00:00Z',
   },
@@ -455,9 +533,12 @@ export const mockUsers: User[] = [
     id: '4',
     email: 'manager2@taxmap.gov',
     name: 'Sophie Razafi',
+    fullName: 'Sophie Razafi',
     role: 'CENTER_MANAGER',
     centerId: 'center-2',
     isActive: true,
+    phone: '+261 34 000 0004',
+    lastLogin: '2024-03-18T16:45:00Z',
     createdAt: '2023-03-10T00:00:00Z',
     updatedAt: '2024-03-01T00:00:00Z',
   },
@@ -465,25 +546,37 @@ export const mockUsers: User[] = [
     id: '5',
     email: 'agent2@taxmap.gov',
     name: 'Luc Randria',
+    fullName: 'Luc Randria',
     role: 'FIELD_AGENT',
     centerId: 'center-2',
     isActive: false,
+    phone: '+261 32 000 0005',
     createdAt: '2023-07-20T00:00:00Z',
     updatedAt: '2024-02-15T00:00:00Z',
   },
 ];
 
+// Extended Audit Log type
+export interface ExtendedAuditLog extends AuditLog {
+  description: string;
+  timestamp: string;
+  metadata?: Record<string, unknown>;
+}
+
 // Mock Audit Logs
-export const mockAuditLogs: AuditLog[] = [
+export const mockAuditLogs: ExtendedAuditLog[] = [
   {
     id: 'audit-1',
     userId: '1',
     userName: 'Jean Rakoto',
     userRole: 'ADMIN',
     action: 'CREATE',
-    entityType: 'taxpayer',
+    entityType: 'TAXPAYER',
     entityId: '5',
     entityName: 'Vanilla Export Madagascar',
+    description: 'Created new taxpayer: Vanilla Export Madagascar',
+    timestamp: '2024-03-20T14:30:00Z',
+    ipAddress: '192.168.1.50',
     createdAt: '2024-03-20T14:30:00Z',
   },
   {
@@ -492,9 +585,12 @@ export const mockAuditLogs: AuditLog[] = [
     userName: 'Marie Rabe',
     userRole: 'CENTER_MANAGER',
     action: 'APPROVE',
-    entityType: 'field_visit',
+    entityType: 'FIELD_VISIT',
     entityId: 'visit-1',
     entityName: 'Visit to Ravalomanana Enterprises',
+    description: 'Approved field visit report for Ravalomanana Enterprises',
+    timestamp: '2024-03-14T16:00:00Z',
+    ipAddress: '192.168.1.101',
     createdAt: '2024-03-14T16:00:00Z',
   },
   {
@@ -503,9 +599,12 @@ export const mockAuditLogs: AuditLog[] = [
     userName: 'Paul Andria',
     userRole: 'FIELD_AGENT',
     action: 'UPDATE',
-    entityType: 'field_visit',
+    entityType: 'FIELD_VISIT',
     entityId: 'visit-2',
     entityName: 'Visit to Andrianjafy Jean-Baptiste',
+    description: 'Updated field visit findings and uploaded photos',
+    timestamp: '2024-03-18T14:30:00Z',
+    ipAddress: '10.0.0.55',
     createdAt: '2024-03-18T14:30:00Z',
   },
   {
@@ -514,9 +613,13 @@ export const mockAuditLogs: AuditLog[] = [
     userName: 'Jean Rakoto',
     userRole: 'ADMIN',
     action: 'EXPORT',
-    entityType: 'payment',
+    entityType: 'PAYMENT',
     entityId: 'batch-2024-03',
     entityName: 'March 2024 Payments Export',
+    description: 'Exported payment records for March 2024',
+    timestamp: '2024-03-19T09:00:00Z',
+    ipAddress: '192.168.1.50',
+    metadata: { recordCount: 156, format: 'CSV' },
     createdAt: '2024-03-19T09:00:00Z',
   },
   {
@@ -525,10 +628,40 @@ export const mockAuditLogs: AuditLog[] = [
     userName: 'Marie Rabe',
     userRole: 'CENTER_MANAGER',
     action: 'LOGIN',
-    entityType: 'session',
+    entityType: 'SYSTEM',
     entityId: 'session-123',
+    description: 'User logged in successfully',
+    timestamp: '2024-03-20T08:00:00Z',
     ipAddress: '192.168.1.100',
     createdAt: '2024-03-20T08:00:00Z',
+  },
+  {
+    id: 'audit-6',
+    userId: '1',
+    userName: 'Jean Rakoto',
+    userRole: 'ADMIN',
+    action: 'DELETE',
+    entityType: 'USER',
+    entityId: '6',
+    entityName: 'Inactive User Account',
+    description: 'Deleted inactive user account',
+    timestamp: '2024-03-17T11:00:00Z',
+    ipAddress: '192.168.1.50',
+    createdAt: '2024-03-17T11:00:00Z',
+  },
+  {
+    id: 'audit-7',
+    userId: '4',
+    userName: 'Sophie Razafi',
+    userRole: 'CENTER_MANAGER',
+    action: 'CREATE',
+    entityType: 'PAYMENT',
+    entityId: 'pay-5',
+    entityName: 'Payment for Local Business',
+    description: 'Recorded new payment of 2,500,000 MGA',
+    timestamp: '2024-03-16T15:30:00Z',
+    ipAddress: '192.168.2.20',
+    createdAt: '2024-03-16T15:30:00Z',
   },
 ];
 

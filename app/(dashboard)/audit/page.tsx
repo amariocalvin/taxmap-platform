@@ -36,9 +36,9 @@ import { PageHeader } from "@/components/layout/page-header";
 import { KpiCard } from "@/components/dashboard/kpi-card";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalFooter } from "@/components/ui/modal";
 import { Label } from "@/components/ui/label";
-import { mockAuditLogs, mockUsers } from "@/lib/mock-data";
+import { mockAuditLogs, mockUsers, type ExtendedAuditLog } from "@/lib/mock-data";
 import { formatDate, formatDateTime } from "@/lib/format";
-import type { AuditLog, AuditAction } from "@/types";
+import type { AuditAction } from "@/types";
 
 const actionIcons: Record<AuditAction, typeof Eye> = {
   CREATE: Plus,
@@ -73,12 +73,12 @@ const entityLabels: Record<string, string> = {
 };
 
 export default function AuditPage() {
-  const [logs] = useState<AuditLog[]>(mockAuditLogs);
+  const [logs] = useState<ExtendedAuditLog[]>(mockAuditLogs);
   const [searchTerm, setSearchTerm] = useState("");
   const [actionFilter, setActionFilter] = useState<string>("all");
   const [entityFilter, setEntityFilter] = useState<string>("all");
   const [dateRange, setDateRange] = useState<string>("all");
-  const [selectedLog, setSelectedLog] = useState<AuditLog | null>(null);
+  const [selectedLog, setSelectedLog] = useState<ExtendedAuditLog | null>(null);
 
   const filteredLogs = logs.filter((log) => {
     const user = mockUsers.find((u) => u.id === log.userId);

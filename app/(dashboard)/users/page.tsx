@@ -41,9 +41,9 @@ import { PageHeader } from "@/components/layout/page-header";
 import { KpiCard } from "@/components/dashboard/kpi-card";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalFooter } from "@/components/ui/modal";
 import { Label } from "@/components/ui/label";
-import { mockUsers, mockCenters } from "@/lib/mock-data";
+import { mockUsers, mockCenters, type ExtendedUser } from "@/lib/mock-data";
 import { formatDate, formatRole } from "@/lib/format";
-import type { User, UserRole } from "@/types";
+import type { UserRole } from "@/types";
 
 const roleColors: Record<UserRole, string> = {
   ADMIN: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400",
@@ -52,12 +52,12 @@ const roleColors: Record<UserRole, string> = {
 };
 
 export default function UsersPage() {
-  const [users] = useState<User[]>(mockUsers);
+  const [users] = useState<ExtendedUser[]>(mockUsers);
   const [searchTerm, setSearchTerm] = useState("");
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [selectedUser, setSelectedUser] = useState<ExtendedUser | null>(null);
 
   const filteredUsers = users.filter((user) => {
     const matchesSearch =

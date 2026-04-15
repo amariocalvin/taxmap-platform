@@ -125,3 +125,28 @@ export const auditActionLabels = {
   APPROVE: 'Approbation',
   REJECT: 'Rejet',
 } as const;
+
+// Helper functions for formatting
+export function formatRole(role: string): string {
+  return roleLabels[role as keyof typeof roleLabels] || role;
+}
+
+export function formatPaymentMethod(method: string): string {
+  return paymentMethodLabels[method as keyof typeof paymentMethodLabels] || method;
+}
+
+export function formatStatus(status: string): string {
+  return statusLabels[status as keyof typeof statusLabels] || status;
+}
+
+export function formatType(type: string): string {
+  return typeLabels[type as keyof typeof typeLabels] || type;
+}
+
+export function formatZoneLevel(level: string): string {
+  return zoneLevelLabels[level as keyof typeof zoneLevelLabels] || level;
+}
+
+export function formatAuditAction(action: string): string {
+  return auditActionLabels[action as keyof typeof auditActionLabels] || action;
+}

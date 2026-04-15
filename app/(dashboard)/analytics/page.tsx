@@ -76,9 +76,10 @@ export default function AnalyticsPage() {
 
   const zoneMarkers = mockZones.map((zone) => ({
     id: zone.id,
-    position: [zone.center.latitude, zone.center.longitude] as [number, number],
+    lat: zone.center.latitude,
+    lng: zone.center.longitude,
     title: zone.name,
-    status: "active" as const,
+    type: "center" as const,
   }));
 
   return (

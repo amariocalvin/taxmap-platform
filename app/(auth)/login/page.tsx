@@ -37,11 +37,14 @@ export default function LoginPage() {
       login({
         id: user.id,
         email: user.email,
-        fullName: user.fullName,
+        name: user.name,
         role: user.role,
         centerId: user.centerId,
         avatar: user.avatar,
-      });
+        isActive: user.isActive,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt,
+      }, 'demo-token-12345');
       router.push("/dashboard");
     } else {
       setError("Invalid email or password. Try: admin@taxmap.gov with any password.");

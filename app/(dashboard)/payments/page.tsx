@@ -29,9 +29,9 @@ import { PageHeader } from "@/components/layout/page-header";
 import { KpiCard } from "@/components/dashboard/kpi-card";
 import { Modal, ModalHeader, ModalTitle, ModalDescription, ModalFooter } from "@/components/ui/modal";
 import { Label } from "@/components/ui/label";
-import { mockPayments, mockTaxpayers } from "@/lib/mock-data";
+import { mockPayments, mockTaxpayers, type ExtendedPayment } from "@/lib/mock-data";
 import { formatCurrency, formatDate, formatPaymentMethod } from "@/lib/format";
-import type { Payment, PaymentStatus } from "@/types";
+import type { PaymentStatus } from "@/types";
 
 const statusConfig: Record<PaymentStatus, { label: string; variant: "default" | "secondary" | "destructive" | "outline"; icon: typeof CheckCircle2 }> = {
   COMPLETED: { label: "Completed", variant: "default", icon: CheckCircle2 },
@@ -41,12 +41,12 @@ const statusConfig: Record<PaymentStatus, { label: string; variant: "default" | 
 };
 
 export default function PaymentsPage() {
-  const [payments] = useState<Payment[]>(mockPayments);
+  const [payments] = useState<ExtendedPayment[]>(mockPayments);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [methodFilter, setMethodFilter] = useState<string>("all");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
+  const [selectedPayment, setSelectedPayment] = useState<ExtendedPayment | null>(null);
 
   const filteredPayments = payments.filter((payment) => {
     const taxpayer = mockTaxpayers.find((t) => t.id === payment.taxpayerId);
